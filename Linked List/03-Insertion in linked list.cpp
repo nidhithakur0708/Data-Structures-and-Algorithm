@@ -57,6 +57,7 @@ Node* insertTail(Node*head,int val) {
 	return head;
 }
 
+//6.Insertion at the Kth Position
 Node* insertAtK(Node* head,int el,int k){
     //Case 1:where the head is empty
     if(head==NULL){
@@ -86,6 +87,28 @@ Node* insertAtK(Node* head,int el,int k){
     return head;
 }
 
+//7.Insertion before the value 
+Node* insertBeforeValue(Node* head,int el,int val){
+    //Case 1:if list is empty
+    if(head==NULL){
+        return NULL;
+    }
+    //Case 2:if val==head
+    if(head->data==val){
+        return new Node(el,head);
+    }
+    //Case:Apart from head
+    Node* temp=head;
+    while(temp->next!=NULL){ //Second last element
+        if(temp->next->data==val){
+            Node* x=new Node(el,temp->next);
+            temp->next=x;
+            break;
+        }
+        temp=temp->next;
+    }
+    return head;
+}
 int main() {
 	vector<int>arr= {34,56,67,45,34,67,45,34};
 
@@ -100,5 +123,8 @@ int main() {
 	
 	//Insert at the kth position
 	head=insertAtK(head,200,3);
+	
+	//Insert before value
+	head=insertBeforeValue(head,77,67);
 	print(head);
 }
