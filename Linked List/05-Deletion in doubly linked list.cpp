@@ -77,14 +77,52 @@ Node* deleteFromTail(Node* head){
     return head;
 }
 
+//6.Delete kth element
+Node* deleteKthElement(Node* head,int k){
+    Node* temp=head;
+    int count=0;
+    //1.You find the Kth node
+    while(temp->next!=NULL){
+        count++;
+        if(count==k){
+            break;
+        }
+        temp=temp->next;
+    }
+    //2.You make prev and front pointer for the temp Node
+    Node* prev=temp->back;
+    Node* front=temp->next;
+    //3.Now you check conditions
+    //Empty linked list
+    if(prev==NULL && front==NULL){
+        return NULL;
+    }else if(prev==NULL){ //Head condition
+        deleteFromHead(head);
+    }else if(front==NULL){ //Tail condition
+        deleteFromTail(head);
+    }
+    
+    //Middle element,You have temp and its front and prev
+    prev->next=front;
+    front->back=prev;
+    temp->next=nullptr;
+    temp->back=nullptr;
+    free(temp);
+    
+    return head;
+    
+}
+
 int main() {
 	vector<int>arr= {20,30,40,50,60,70,80};
 
 	Node* head=convert2Dll(arr);
 	
-	head=deleteFromHead(head);
+// 	head=deleteFromHead(head);
 	
-	head=deleteFromTail(head);
+// 	head=deleteFromTail(head);
+
+    head=deleteKthElement(head,3);
 	
 	print(head);
 }
